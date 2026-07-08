@@ -1,0 +1,160 @@
+import { test, expect } from '@playwright/test';
+
+test('UC-XT-12-06-请假配置-增删改查', async ({ page }) => {
+  // 视口与录制时一致 (1920x879)
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  await page.goto('http://172.16.21.242:8080/caic/#/caic-web/login');
+  await page.waitForLoadState('networkidle');
+
+  // v1.1.1: 等待页面元素就绪（含折叠面板自动展开）
+  try {
+    await page.getByPlaceholder('账号').first().waitFor({ state: 'visible', timeout: 3000 });
+  } catch (_) {
+    // 元素可能在折叠面板中，留待 safeClick 自动处理
+    await page.waitForTimeout(500);
+  }
+  // 步骤 1: 点击
+  await page.getByPlaceholder('账号').first().click();
+  // 步骤 2: 输入 "admin"
+  await page.getByPlaceholder('账号').first().fill('admin');
+  // 步骤 3: 点击
+  await page.getByPlaceholder('密码').first().click();
+  // 步骤 4: 输入 "1"
+  await page.getByPlaceholder('密码').first().fill('1');
+  // 步骤 5: 点击 "账号密码登录"
+  await page.getByText('账号密码登录').first().click();
+  await page.waitForURL('**/caic/#/caic-web', { timeout: 10000 });
+  await page.goto('http://172.16.21.242:8080/caic/#/caic-web');
+  await page.waitForLoadState('networkidle');
+
+  // v1.1.1: 等待页面元素就绪（含折叠面板自动展开）
+  try {
+    await page.getByText('配置管理').first().waitFor({ state: 'visible', timeout: 3000 });
+  } catch (_) {
+    // 元素可能在折叠面板中，留待 safeClick 自动处理
+    await page.waitForTimeout(500);
+  }
+  // 步骤 6: 点击 "配置管理"
+  await page.getByText('配置管理').first().click();
+  // 步骤 7: 点击 "请休假配置"
+  await page.getByText('请休假配置').first().click();
+  // 步骤 8 [页签切换] [iframe]: 点击 [iframe] [页签] "请假配置"
+  // ⚠ 此操作在 iframe 内 (leaveVacationConfig)
+  const frame_8 = page.frameLocator('iframe[src*="leaveVacationConfig"]');
+  await frame_8.getByText('请假配置').first().click();
+  // 步骤 9 [iframe]: 点击 [iframe] "添加"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByText('添加').first().click();
+  // 步骤 10 [iframe]: 选择 [iframe] "事假" [antd-select]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // 打开下拉面板
+  await frame_8.locator('.ant-form-item').filter({ hasText: '请假类型' }).locator('.ant-select-selector').first().click();
+  await page.waitForTimeout(200);
+  await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  await frame_8.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: '事假' }).first().click();
+  // 步骤 11 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // ⏳ 等待 Drawer/Modal 动画完成
+  await page.waitForTimeout(500);
+  await frame_8.getByPlaceholder('请输入编码').first().click();
+  // 步骤 12 [iframe]: 输入 [iframe] "c"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // await frame_8.getByPlaceholder('请输入编码').first().fill('');
+  // 步骤 13 [iframe]: 输入 [iframe] "cce'shi"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // await frame_8.getByPlaceholder('请输入编码').first().fill('cce\'shi');
+  // 步骤 14 [iframe]: 输入 [iframe] "c测试"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入编码').first().fill('c');
+  // 步骤 15 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入假期名称').first().click();
+  // 步骤 16 [iframe]: 输入 [iframe] "测试名称"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入假期名称').first().fill('测试名称');
+  // 步骤 17 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入类型说明').first().click();
+  // 步骤 18 [iframe]: 输入 [iframe] "测试"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入类型说明').first().fill('测试');
+  // 步骤 19 [iframe]: 选择 [iframe] "否" [antd-select]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // 打开下拉面板
+  await frame_8.locator('.ant-form-item').filter({ hasText: '是否一次性休完' }).locator('.ant-select-selector').first().click();
+  await page.waitForTimeout(200);
+  await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  await frame_8.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: '否' }).first().click();
+  // 步骤 20 [iframe]: 点击 [iframe] "是否包含公休"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByText('是否包含公休').first().click();
+  // 步骤 21 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // await frame_8.getByRole('searchbox').first().click();
+  await page.waitForTimeout(200);
+  // await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  // 步骤 22 [iframe]: 选择 [iframe] "是" [antd-select]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // 打开下拉面板
+  await frame_8.locator('.ant-form-item').filter({ hasText: '是否包含公休' }).locator('.ant-select-selector').first().click();
+  await page.waitForTimeout(200);
+  await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  await frame_8.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: '是' }).first().click();
+  // 步骤 23 [iframe]: 点击 [iframe] "保存"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByText('保存').first().click();
+  
+  await page.waitForTimeout(500);
+  // 步骤 24 [iframe]: 点击 [iframe] "编辑"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByText('编辑').first().click();
+  // 步骤 25 [iframe]: 选择 [iframe] "病假" [antd-select]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // 打开下拉面板
+  await frame_8.locator('.ant-form-item').filter({ hasText: '请假类型' }).locator('.ant-select-selector').first().click();
+  await page.waitForTimeout(200);
+  await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  await frame_8.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: '事假' }).first().click();
+  // 步骤 26 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // ⏳ 等待 Drawer/Modal 动画完成
+  await page.waitForTimeout(500);
+  await frame_8.getByPlaceholder('请输入编码').first().click();
+  // 步骤 27 [iframe]: 输入 [iframe] "c测试修改"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入编码').first().fill('c');
+  // 步骤 28 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入假期名称').first().click();
+  // 步骤 29 [iframe]: 输入 [iframe] "测试名称修改"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入假期名称').first().fill('测试名称修改');
+  // 步骤 30 [iframe]: 点击 [iframe]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入类型说明').first().click();
+  // 步骤 31 [iframe]: 输入 [iframe] "测试修改"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByPlaceholder('请输入类型说明').first().fill('测试修改');
+  // 步骤 32 [iframe]: 选择 [iframe] "是" [antd-select]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // 打开下拉面板
+  await frame_8.locator('.ant-form-item').filter({ hasText: '是否一次性休完' }).locator('.ant-select-selector').first().click();
+  await page.waitForTimeout(200);
+  await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  await frame_8.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: '是' }).first().click();
+  // 步骤 33 [iframe]: 选择 [iframe] "否" [antd-select]
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  // 打开下拉面板
+  await frame_8.locator('.ant-form-item').filter({ hasText: '是否包含公休' }).locator('.ant-select-selector').first().click();
+  await page.waitForTimeout(200);
+  await frame_8.locator('.ant-select-dropdown:visible').waitFor({ state: 'visible', timeout: 10000 });
+  await frame_8.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: '否' }).first().click();
+  // 步骤 34 [iframe]: 点击 [iframe] "保存"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.getByText('保存').first().click();
+  // 步骤 35 [iframe]: 点击 [iframe] "删除"
+  // ⚠ 复用上方 iframe: leaveVacationConfig
+  await frame_8.locator('span.click-span:has-text("删除")').first().click();
+  // 流程结束
+});

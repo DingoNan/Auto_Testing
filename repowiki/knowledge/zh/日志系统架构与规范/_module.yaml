@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: logging_system
+title: 日志系统架构与规范
+scope: []
+source_files:
+    - src/utils/logger.js
+    - src/ollama/client.js
+    - src/recorder/index.js
+    - src/runner/index.js
+depends_on: []
+related_to: []

@@ -1,0 +1,10 @@
+schema_version: 1
+module_path: frontend_style
+title: 前端样式与视觉体系
+scope: []
+source_files:
+    - src/reporter/report-generator.js
+    - src/reporter/compare-generator.js
+    - playwright.config.ts
+depends_on: []
+related_to: []

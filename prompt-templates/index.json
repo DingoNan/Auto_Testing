@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "description": "Prompt 模板体系 — 适配 CTJ FICP Sound_Code 项目",
+  "project": "Sound_Code (CTJ FICP 财政一体化平台)",
+  "defaultSystemPrompt": "你是一个 Playwright 自动化测试专家，专精于财政/政务 Web 系统的 UI 自动化测试。",
+  "templates": [
+    {
+      "id": "login-test",
+      "name": "登录/登出测试",
+      "description": "适用于各种登录场景（账号密码、验证码、SSO、多角色切换）",
+      "tags": ["登录", "认证", "角色"],
+      "category": "基础功能",
+      "file": "login-test.md"
+    },
+    {
+      "id": "tree-nav-test",
+      "name": "树形菜单导航测试",
+      "description": "适用于左/上侧树形菜单导航展开、切换、高亮验证",
+      "tags": ["菜单", "导航", "树结构"],
+      "category": "导航测试",
+      "file": "tree-nav-test.md"
+    },
+    {
+      "id": "table-test",
+      "name": "数据表格测试",
+      "description": "适用于表格分页、排序、筛选、行操作（编辑/删除/查看）",
+      "tags": ["表格", "分页", "排序", "筛选"],
+      "category": "数据展示",
+      "file": "table-test.md"
+    },
+    {
+      "id": "form-test",
+      "name": "表单测试",
+      "description": "适用于新增/编辑表单：填充字段、级联选择、校验、提交",
+      "tags": ["表单", "CRUD", "输入", "校验"],
+      "category": "表单操作",
+      "file": "form-test.md"
+    },
+    {
+      "id": "search-filter-test",
+      "name": "条件查询/筛选测试",
+      "description": "适用于多条件查询面板：时间范围、下拉选择、模糊搜索、重置",
+      "tags": ["查询", "筛选", "搜索", "条件"],
+      "category": "数据查询",
+      "file": "search-filter-test.md"
+    },
+    {
+      "id": "iframe-test",
+      "name": "iframe 内嵌页面测试",
+      "description": "适用于 iframe/frame 切换场景：菜单打开子页面在 iframe 内渲染",
+      "tags": ["iframe", "frame", "子页面"],
+      "category": "特殊元素",
+      "file": "iframe-test.md"
+    },
+    {
+      "id": "workflow-test",
+      "name": "工作流审批测试",
+      "description": "适用于流程审批：待办列表、审批操作（通过/驳回/转办）、流程状态",
+      "tags": ["工作流", "审批", "待办", "流程"],
+      "category": "业务功能",
+      "file": "workflow-test.md"
+    },
+    {
+      "id": "upload-test",
+      "name": "文件上传下载测试",
+      "description": "适用于附件上传、文件导入、导出下载场景",
+      "tags": ["上传", "下载", "附件", "导入"],
+      "category": "文件操作",
+      "file": "upload-test.md"
+    },
+    {
+      "id": "role-perm-test",
+      "name": "角色权限测试",
+      "description": "适用于不同角色的菜单可见性、操作权限验证（RBAC）",
+      "tags": ["角色", "权限", "RBAC"],
+      "category": "安全测试",
+      "file": "role-perm-test.md"
+    },
+    {
+      "id": "api-test",
+      "name": "API 接口测试",
+      "description": "适用于纯 API 测试：登录获取 Token、CRUD 接口、JSON 断言",
+      "tags": ["API", "接口", "Token"],
+      "category": "接口测试",
+      "file": "api-test.md"
+    },
+    {
+      "id": "dialog-modal-test",
+      "name": "弹窗/模态框测试",
+      "description": "适用于 Modal/Drawer/Popover/Confirm 弹出层操作",
+      "tags": ["弹窗", "Modal", "Drawer", "确认框"],
+      "category": "特殊元素",
+      "file": "dialog-modal-test.md"
+    },
+    {
+      "id": "report-export-test",
+      "name": "报表导出测试",
+      "description": "适用于报表生成、导出 Excel/PDF、打印预览等场景",
+      "tags": ["报表", "导出", "Excel", "打印"],
+      "category": "业务功能",
+      "file": "report-export-test.md"
+    }
+  ]
+}

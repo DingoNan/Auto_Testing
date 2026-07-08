@@ -1,0 +1,55 @@
+{
+  "name": "auto-testing-v1",
+  "version": "3.0.0",
+  "description": "WebUI 自动化测试工具套件 - 支持 Playwright 录制回放 + AI 智能化测试",
+  "main": "src/runner/index.js",
+  "scripts": {
+    "start": "node src/runner/index.js",
+    "record": "node src/recorder/index.js",
+    "init": "node scripts/init-project.js",
+    "capture-auth": "node src/utils/capture-auth.js",
+    "locate": "node src/utils/locator-picker.js",
+    "optimize": "node scripts/optimize-locators.js",
+    "screencast": "node src/runner/index.js",
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:auto": "node scripts/run-tests.js",
+    "report": "npx playwright show-report",
+    "clean": "node scripts/clean.js",
+    "clean:force": "node scripts/clean.js --force",
+    "compare": "node scripts/compare-reports.js",
+    "agents:init": "npx playwright init-agents --loop=opencode",
+    "build": "node scripts/build-sea.js --target=runner",
+    "build:recorder": "node scripts/build-sea.js --target=recorder",
+    "build:all": "node scripts/build-sea.js --target=runner ; node scripts/build-sea.js --target=recorder",
+    "build:nexe": "nexe src/runner/index.js --target windows-x64-20.20.0 --output dist/test_runner.exe --build",
+    "build:nexe:recorder": "nexe src/recorder/index.js --target windows-x64-20.20.0 --output dist/script_recorder.exe --build"
+  },
+  "keywords": [
+    "playwright",
+    "webui",
+    "testing",
+    "automation",
+    "ai"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "dotenv": "^16.4.7",
+    "fast-xml-parser": "^5.9.3",
+    "playwright": "^1.60.0",
+    "tesseract.js": "^6.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.76",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.3",
+    "esbuild": "^0.28.1",
+    "nexe": "^5.0.0-beta.4",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

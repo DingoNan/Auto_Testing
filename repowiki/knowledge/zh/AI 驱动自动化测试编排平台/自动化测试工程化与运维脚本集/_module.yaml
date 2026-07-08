@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: scripts
+title: 自动化测试工程化与运维脚本集
+scope:
+    - scripts/
+source_files: []
+depends_on: []
+related_to:
+    - path: core_engine

@@ -1,0 +1,45 @@
+{
+  "project": {
+    "name": "Auto Testing v2.0",
+    "description": "WebUI 自动化测试工具套件，基于 Playwright + Ollama AI"
+  },
+  "directories": {
+    "tests": "./tests",
+    "logs": "./logs",
+    "specs": "./specs",
+    "reports": "./playwright-report",
+    "results": "./test-results",
+    "recordings": "./recordings",
+    "playbackReports": "./playback-reports"
+  },
+  "logging": {
+    "level": "DEBUG",
+    "maxSize": 10485760,
+    "aiInteractionLogging": true
+  },
+  "ai": {
+    "temperature": 0.2,
+    "maxTokens": 8192,
+    "timeout": 120000
+  },
+  "recorder": {
+    "defaultViewport": "1920,1080",
+    "enableDenoise": true,
+    "enableAIEnhance": false,
+    "screencast": {
+      "showActions": true,
+      "showOverlay": true,
+      "videoFormat": "webm"
+    }
+  },
+  "runner": {
+    "timeout": 180000,
+    "retries": 1,
+    "headed": false
+  },
+  "ffmpeg": {
+    "enabled": true,
+    "timeout": 300000,
+    "autoOpenFolder": true
+  }
+}

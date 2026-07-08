@@ -1,0 +1,15 @@
+schema_version: 1
+module_path: configuration_system
+title: 配置系统架构与分层管理策略
+scope: []
+source_files:
+    - .env.example
+    - config/default.json
+    - playwright.config.ts
+    - src/utils/logger.js
+    - src/ollama/client.js
+    - tests/fixtures/global-setup.js
+    - prompt-templates/index.json
+    - opencode.json
+depends_on: []
+related_to: []

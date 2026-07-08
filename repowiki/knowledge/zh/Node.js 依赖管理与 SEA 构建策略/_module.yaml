@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: dependency_management
+title: Node.js 依赖管理与 SEA 构建策略
+scope: []
+source_files:
+    - package.json
+    - package-lock.json
+    - scripts/build-sea.js
+    - playwright.config.ts
+depends_on: []
+related_to: []

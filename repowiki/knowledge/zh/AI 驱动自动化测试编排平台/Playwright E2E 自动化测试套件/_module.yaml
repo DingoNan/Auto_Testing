@@ -1,0 +1,8 @@
+schema_version: 1
+module_path: test_suites
+title: Playwright E2E 自动化测试套件
+scope:
+    - tests/
+source_files: []
+depends_on: []
+related_to: []

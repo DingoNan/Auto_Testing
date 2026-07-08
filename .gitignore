@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Runtime artifacts
+logs/
+playwright-report/
+test-results/
+playback-reports/
+recordings/
+blob-reports/
+config/agents/
+
+# Temp / generated files
+test_temp.xlsx
+verify_fix.js
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build output
+dist/
+build/
+*.exe
+
+# Environment
+.env
+
+# Authentication state
+auth.json
+*-auth.json
+
+# Tesseract temp files
+captcha.png

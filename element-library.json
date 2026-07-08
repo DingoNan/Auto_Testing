@@ -1,0 +1,55 @@
+{
+  "pages": [
+    {
+      "url": "http://172.16.21.242:8080/caic/#/caic-web",
+      "urlPattern": "caic",
+      "elements": [
+        {
+          "name": "role_1781675554304",
+          "locator": "getByRole('textbox', { name: '账号' })",
+          "type": "role",
+          "priority": 2,
+          "createdAt": "2026-06-17T05:52:34.304Z",
+          "lastVerifiedAt": "2026-06-17T05:52:34.304Z",
+          "verifiedCount": 1
+        },
+        {
+          "name": "unknown_1781675554304",
+          "locator": "getByTitle('运维人员管理')",
+          "type": "unknown",
+          "priority": 99,
+          "createdAt": "2026-06-17T05:52:34.304Z",
+          "lastVerifiedAt": "2026-06-17T05:52:34.304Z",
+          "verifiedCount": 1
+        },
+        {
+          "name": "unknown_1781675770775",
+          "locator": "getByTitle('运维人员管理')",
+          "type": "unknown",
+          "priority": 99,
+          "createdAt": "2026-06-17T05:56:10.775Z",
+          "lastVerifiedAt": "2026-06-17T05:56:10.775Z",
+          "verifiedCount": 2
+        },
+        {
+          "name": "locator_repair-1781680443698",
+          "locator": "locator('div').filter({ hasText: '人事管理' }).nth(3)",
+          "type": "unknown",
+          "priority": 99,
+          "createdAt": "2026-06-17T07:14:03.699Z",
+          "lastVerifiedAt": "2026-06-17T07:14:03.699Z",
+          "verifiedCount": 1
+        },
+        {
+          "name": "title_repair-1781684345705",
+          "locator": "getByTitle('运维人员管理')",
+          "type": "unknown",
+          "priority": 99,
+          "createdAt": "2026-06-17T08:19:05.705Z",
+          "lastVerifiedAt": "2026-06-17T08:19:05.705Z",
+          "verifiedCount": 1
+        }
+      ]
+    }
+  ]
+}

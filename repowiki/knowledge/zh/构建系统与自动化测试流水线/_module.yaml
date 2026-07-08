@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: build_system
+title: 构建系统与自动化测试流水线
+scope: []
+source_files:
+    - package.json
+    - playwright.config.ts
+    - scripts/build-sea.js
+    - scripts/run-tests.js
+    - .github/workflows/copilot-setup-steps.yml
+depends_on: []
+related_to: []
